@@ -605,7 +605,7 @@
     try { localStorage.setItem(key, value); } catch (_) {}
   }
 
-  let language = readPreference("sama-language",readPreference("mrs-links-language","en"))==="en"?"en":"fa";
+  let language = readPreference("sama-language-manual-v2","en")==="fa"?"fa":"en";
   let theme = readPreference("mrs-links-theme", "dark") === "light" ? "light" : "dark";
 
   function showToast(message) {
@@ -830,7 +830,7 @@
 
   languageButton.addEventListener("click", function () {
     language = language === "en" ? "fa" : "en";
-    savePreference("mrs-links-language", language);savePreference("sama-language", language);
+    savePreference("sama-language-manual-v2", language);
     render();
   });
   themeButton.addEventListener("click", function () {

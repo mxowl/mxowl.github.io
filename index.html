@@ -232,7 +232,7 @@ html[dir="rtl"] .choice-title{text-align:start}
   const themeIcon=document.getElementById("theme-icon");
   function get(key,def){try{return localStorage.getItem(key)||def}catch(_){return def}}
   function set(key,value){try{localStorage.setItem(key,value)}catch(_){}}
-  let lang=get("sama-language",get("mrs-links-language","en"))==="en"?"en":"fa";
+  let lang=get("sama-language-manual-v2","en")==="fa"?"fa":"en";
   let theme=get("mrs-links-theme","dark")==="light"?"light":"dark";
   function render(){
     root.lang=lang;
@@ -247,7 +247,7 @@ html[dir="rtl"] .choice-title{text-align:start}
     ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
     :'<path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/>';
   }
-  langButton.addEventListener("click",function(){lang=lang==="en"?"fa":"en";set("mrs-links-language",lang);set("sama-language",lang);render()});
+  langButton.addEventListener("click",function(){lang=lang==="en"?"fa":"en";set("sama-language-manual-v2",lang);render()});
   themeButton.addEventListener("click",function(){theme=theme==="dark"?"light":"dark";set("mrs-links-theme",theme);render()});
   render();
 })();
