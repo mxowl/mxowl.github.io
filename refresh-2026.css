@@ -174,3 +174,14 @@ html[lang="fa"] .links-page .link-intro>p{letter-spacing:0}
 .portfolio-page .sidebar .side-links a{padding-block:10px}
 .portfolio-page .sidebar .reading{margin-top:12px;padding-top:12px}
 @media(max-height:700px) and (min-width:761px){.portfolio-page .sidebar{padding-block:19px}.portfolio-page .sidebar>.brand{margin-bottom:12px}.portfolio-page .sidebar-caption{padding-bottom:12px}.portfolio-page .sidebar .side-links{margin-top:12px}.portfolio-page .sidebar .side-links a{padding-block:7px}}
+
+/* Balanced, natural portrait framing for both language directions and all screen sizes. */
+.hub-page .photo-wrap{border-radius:20px;padding:6px;align-self:center;max-width:365px;box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.hub-page .photo,.portfolio-page .portrait-frame{height:auto;aspect-ratio:4/5;border-radius:14px;max-width:100%}
+.hub-page .photo,.portfolio-page .portrait-frame img{object-fit:cover;object-position:15% center;filter:none!important;display:block}
+.hub-page .portrait-note{position:static;margin:0;background:none;padding:9px 5px 2px;border:0;border-radius:0;color:var(--muted);text-align:center;backdrop-filter:none}
+.hub-page .portrait-note strong{color:var(--gold)}
+.portfolio-page .portrait-block{width:100%;max-width:440px;justify-self:center;margin-inline:auto}
+.portfolio-page .portrait-frame{width:100%;margin-inline:auto;border-radius:20px;box-shadow:0 14px 36px rgba(0,0,0,.15)}
+.portfolio-page .portrait-shade{display:none}
+@media(max-width:760px){.hub-page .photo-wrap{border-radius:13px;padding:4px}.hub-page .photo{border-radius:9px}.portfolio-page .portrait-frame{max-width:390px;border-radius:16px}}
