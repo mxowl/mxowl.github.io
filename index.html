@@ -142,6 +142,16 @@ html[dir="rtl"] .choice-title{text-align:start}
 @media(max-width:600px){.person-name{font-size:20px;line-height:1.45;margin-bottom:18px}.role{font-size:18px;margin-top:22px}.name-alias{font-size:.61em}.site-footer{margin-top:32px}}
 </style>
 <link rel="stylesheet" href="refresh-2026.css?v=20261130portrait">
+<style>
+/* Homepage portrait: borderless circular crop, preserving the supplied headshot. */
+.hub-page .hero{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:5%}
+.hub-page .photo-wrap{width:min(100%,420px);max-width:420px;padding:0;border:0;background:none;border-radius:0;box-shadow:none;align-self:center;justify-self:center}
+.hub-page .photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;object-position:center;border:0;border-radius:50%;clip-path:circle(47.8% at 49.5% 49.5%);background:none;filter:none!important;transform:scale(1.035)}
+.hub-page .photo-wrap::after{display:none}
+.hub-page .portrait-note{position:static;margin:0;padding:12px 0 0;border:0;background:none;box-shadow:none;text-align:center}
+@media(max-width:760px){.hub-page .hero{grid-template-columns:minmax(0,1fr) minmax(140px,37%);gap:15px}.hub-page .photo-wrap{width:100%;max-width:260px}.hub-page .portrait-note{display:none}}
+@media(max-width:450px){.hub-page .hero{grid-template-columns:minmax(0,1fr) clamp(112px,35vw,150px);gap:12px}.hub-page .photo-wrap{max-width:150px}}
+</style>
 </head>
 <body class="hub-page">
 <div class="shell">
@@ -168,7 +178,7 @@ html[dir="rtl"] .choice-title{text-align:start}
         <div class="hub-actions"><a class="hub-action" href="portfolio/#work" data-en="Explore selected work ↗" data-fa="مشاهده پروژه‌ها ↗">Explore selected work ↗</a><a class="hub-action secondary" href="resume-en.pdf" data-en="Résumé (PDF) ↓" data-fa="دریافت رزومه (پی‌دی‌اف) ↓" id="hub-resume">Résumé (PDF) ↓</a></div>
       </div>
       <figure class="photo-wrap">
-        <img class="photo" src="portrait-20261130.webp" alt="Portrait of MohammadReza Sama" width="1460" height="1536" fetchpriority="high">
+        <img class="photo" src="portrait-20261130.webp?v=20261205" alt="Portrait of MohammadReza Sama" width="1536" height="1536" fetchpriority="high">
         <figcaption class="portrait-note"><strong data-en="Product / Process / Operations" data-fa="محصول / فرآیند / عملیات">Product / Process / Operations</strong><span data-en="One connected way of thinking" data-fa="یک نگاه پیوسته به حل مسئله">One connected way of thinking</span></figcaption>
       </figure>
     </section>
