@@ -99,12 +99,12 @@ addEventListener('scroll',()=>{const h=document.documentElement;document.querySe
 // Chapter navigation, accessible theme switching, and motion.
 const chapters=[['home','Introduction','معرفی'],['work','Selected work','پروژه‌های منتخب'],['thinking','Decision stories','منطق تصمیم‌ها'],['about','About me','درباره من'],['focus','Interests & focus','علاقه‌مندی‌ها'],['experience','Experience','مسیر حرفه‌ای'],['expertise','Expertise','تخصص‌ها'],['education','Education','تحصیلات و دوره‌ها'],['contact','Let’s talk','ارتباط']];
 const courses=[
-{provider:pair('Bozhan Product School','مدرسه محصول بوژان'),title:pair('Product Management','مدیریت محصول'),year:'1404',duration:pair('1 year','۱ سال'),code:'PM',label:pair('PRODUCT CRAFT','مهارت محصول')},
+{provider:pair('Bozhan Product School','مدرسه محصول بوژان'),title:pair('Product Management','مدیریت محصول'),year:'1403',duration:pair('1 year','۱ سال'),code:'PM',label:pair('PRODUCT CRAFT','مهارت محصول')},
 {provider:pair('Bozhan Product School','مدرسه محصول بوژان'),title:pair('AI for Business','هوش مصنوعی در خدمت کسب‌وکار'),year:'1405',duration:pair('6 months','۶ ماه'),code:'AI',label:pair('APPLIED INTELLIGENCE','هوش مصنوعی کاربردی')},
-{provider:pair('Maktabkhooneh','مکتب‌خونه'),title:pair('Agile Management','مدیریت چابک (اجایل)'),year:'1404',duration:pair('6 months · Scrum, Kanban & Lean','۶ ماه · اسکرام، کنبان و لین'),code:'AG',label:pair('DELIVERY & ADAPTATION','اجرا و سازگاری')}
+{provider:pair('Maktabkhooneh','مکتب‌خونه'),title:pair('Agile Management','مدیریت چابک (اجایل)'),year:'1405',duration:pair('100 hours · Scrum, Kanban & Scrumban','۱۰۰ ساعت · اسکرام، کانبان و اسکرام‌بان'),code:'AG',label:pair('DELIVERY & ADAPTATION','اجرا و سازگاری')}
 ];
 let activeChapter='home';
-function updateChapters(){document.querySelector('.side-links').innerHTML=chapters.map((c,i)=>`<a href="#${c[0]}" ${c[0]===activeChapter?'aria-current="location"':''}><span class="chapter-index">0${i+1}</span><span>${c[lang==='en'?1:2]}</span><i></i></a>`).join('');document.querySelector('#courses').innerHTML=courses.map(c=>`<article class="course"><div class="course-top"><span class="course-monogram">${c.code}</span><span>${c.label[lang]}</span></div><p class="course-provider">${c.provider[lang]}</p><h3>${c.title[lang]}</h3><div class="course-bottom"><span>${c.duration[lang]}</span><span>${c.year}${lang==='en'?' SH':''}</span></div></article>`).join('');}
+function updateChapters(){document.querySelector('.side-links').innerHTML=chapters.map((c,i)=>`<a href="#${c[0]}" ${c[0]===activeChapter?'aria-current="location"':''}><span class="chapter-index">0${i+1}</span><span>${c[lang==='en'?1:2]}</span><i></i></a>`).join('');document.querySelector('#courses').innerHTML=courses.map(c=>`<article class="course"><div class="course-top"><span class="course-monogram">${c.code}</span><span>${c.label[lang]}</span></div><p class="course-provider">${c.provider[lang]}</p><h3>${c.title[lang]}</h3>${c.code==="AI" ? `<p>${lang==="en"?"In progress · Completion pending":"در حال گذراندن دوره"}</p>` : `<a class="learning-link" aria-haspopup="dialog" href="learning/${c.code==="PM"?"product.webp":"agile.webp"}">${c.code==="PM"?(lang==="en"?"View certificate":"مشاهده گواهی"):(lang==="en"?"View sample document":"مشاهده نمونه مدرک")}</a>`}<div class="course-bottom"><span>${c.duration[lang]}</span><span>${c.year}${lang==='en'?' SH':''}</span></div></article>`).join('');}
 const originalRender=render;render=function(){originalRender();updateChapters();updateThemeLabel();};
 function updateThemeLabel(){const light=document.documentElement.dataset.theme==='light';const b=document.querySelector('#theme');b.textContent=light?'☾':'☀';b.setAttribute('aria-label',lang==='fa'?(light?'فعال‌کردن حالت تاریک':'فعال‌کردن حالت روشن'):(light?'Switch to dark mode':'Switch to light mode'));b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(light));}
 document.querySelector('#theme').onclick=()=>{const theme=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='light'?'#f5f2eb':'#101b28';try{localStorage.setItem('sama-theme',theme)}catch{}updateThemeLabel();};
@@ -116,3 +116,17 @@ updateChapters();updateThemeLabel();updateReading();
 
 
 
+
+const preview = document.querySelector('#learning-preview');
+document.querySelector('#education').addEventListener('click', event => {
+  const link = event.target.closest('.learning-link');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const title = link.parentElement.querySelector('h3').textContent;
+  const caption = title + ' · ' + link.textContent;
+  preview.querySelector('p').textContent = caption;
+  const image = preview.querySelector('img');
+  image.alt = caption;
+  image.src = link.href;
+  preview.showModal();
+});
