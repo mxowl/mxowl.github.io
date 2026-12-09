@@ -1,0 +1,24 @@
+/* Samavatian — editorial identity */
+:root,html:not([data-theme=light]){--bg:#0c1d19;--ink:#f3ecdb;--muted:#b7c1af;--gold:#ddbd7a;--panel:#132b24;--panel2:#1a332b;--surface:#142b25;--raised:#20372f;--line:#ffffff22;--line-strong:#ab9866;--gold-line:#bca16b70;--lx-card:#162c25;--lx-edge:#b39659;--lx-serif:Georgia,"Times New Roman",serif}
+html[data-theme=light]{--bg:#f4efe4;--ink:#182e24;--muted:#516254;--gold:#795723;--panel:#efe9db;--panel2:#e7dfce;--surface:#fffaf0;--raised:#fcf7ed;--line:#35473330;--line-strong:#8e7646;--gold-line:#9b81526b;--lx-card:#fbf6eb;--lx-edge:#997941;--lx-serif:Georgia,"Times New Roman",serif}
+body:is(.hub-page,.portfolio-page,.links-page){background:var(--bg);color:var(--ink)}.links-page .world{background:transparent}
+.hub-page .head,.links-page .topline,.portfolio-page header{border-bottom:1px solid var(--gold-line);background:var(--bg)}
+:is(.hub-page,.portfolio-page) .hero,.links-page .link-intro{position:relative;isolation:isolate}
+:is(.hub-page,.portfolio-page) .hero:before,.links-page .link-intro:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 86% 135%,transparent 0 11px,#c3a16315 11.6px 12px,transparent 12.6px 18px);mask-image:linear-gradient(115deg,transparent 10%,#000 85%)}
+.hub-page .hero{border-block-end:3px double var(--gold-line);padding-block:clamp(3rem,7vw,7rem);min-height: min(78vh,790px)}
+html[lang=en] :is(.hub-page,.portfolio-page) .hero h1,html[lang=en] .links-page .link-intro h1{font-family:var(--lx-serif);font-weight:400;font-size:clamp(2.6rem,6vw,6.45rem);line-height:1.04;letter-spacing:-.055em;color:var(--ink)}
+html[lang=en] :is(.hub-page,.portfolio-page,.links-page) :is(h2,.category-name,.choice-title){font-family:var(--lx-serif);font-weight:400;letter-spacing:-.03em}
+html[lang=fa] :is(.hub-page,.portfolio-page,.links-page) h1{line-height:1.55;letter-spacing:0;font-weight:600}
+:is(.hub-page,.portfolio-page) .hero h1 em{color:var(--gold);font-weight:400}
+.hub-page .photo-wrap,#portfolio-portrait-v3 .portrait-circle-v3{outline:1px solid var(--gold-line);outline-offset:7px;box-shadow:0 20px 50px #06120d33}
+:is(.hub-page,.portfolio-page,.links-page) :is(.kicker,.eyebrow,.directory-kicker,.sidebar-caption){color:var(--gold)}
+:is(.hub-page,.portfolio-page,.links-page) :is(.hub-principles article,.story-card,.focus-card,.project,.academic-card,.course,.category-card,.link-card,.choice,.job,.modal-inner,.about-art){background:var(--lx-card);border:1px solid var(--gold-line);border-radius:4px;box-shadow:0 12px 30px #07100b10}
+.hub-page #shakheyar{position:relative;background:var(--panel);padding:clamp(22px,4vw,58px);border:1px solid var(--gold-line);border-top:3px double var(--lx-edge);margin-block:clamp(34px,6vw,77px)}
+.hub-page #shakheyar .hub-principles{gap:0;border-top:1px solid var(--gold-line)}.hub-page #shakheyar article{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:24px 18px;box-shadow:none}
+.hub-page .sh-demo{background:var(--bg);border-inline-start:2px solid var(--gold)}.hub-page .sh-link,.hub-page .hub-action:not(.secondary),.portfolio-page .button.gold,.links-page .link-intro-cta{border:1px solid var(--lx-edge);border-radius:2px;background:#d9bd85;color:#1a3027;padding:12px 22px}
+.portfolio-page .sidebar{background:var(--bg);border-color:var(--gold-line)}.portfolio-page :is(.proof-strip,.method,.contact,.focus-section){border-block:1px solid var(--gold-line);background:var(--panel)}
+.links-page .link-intro{padding:clamp(28px,6vw,68px) 18px;max-width:100%;margin:12px auto 28px;border-bottom:3px double var(--gold-line)}.links-page .link-intro h1{max-width:17ch;margin-inline:auto}.links-page .category-top{border-color:var(--gold-line)}
+@media(hover:hover){:is(.project,.choice,.link-card,.category-card,.course):hover{transform:translateY(-3px);border-color:var(--lx-edge);box-shadow:0 15px 32px #07100b28}}
+@keyframes atelier-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.hero-copy,.link-intro>h1{animation:atelier-arrive .85s both}.photo-wrap,#portfolio-portrait-v3{animation:atelier-arrive 1s .12s both}.lx-enter{animation:atelier-arrive .65s both}}
+@media(max-width:700px){.hub-page .hero{min-height:0;padding-block:38px}.hub-page #shakheyar{padding:21px 16px}.hub-page #shakheyar article{padding:17px 5px}}
