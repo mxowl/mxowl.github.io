@@ -75,3 +75,28 @@ html[lang=fa] .hero-foot.process-foot{font-size:12px}
 .experience-resume-links .text-link{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap}
 html[dir="rtl"] .experience-resume-links{align-items:flex-start}
 @media(max-width:760px){.experience-resume-links{align-items:flex-start;margin-top:18px;gap:7px}}
+
+/* My Startup — featured founder-led product banner */
+.startup-section{padding-top:clamp(54px,7vw,100px);padding-bottom:clamp(54px,7vw,100px)}
+.startup-feature{display:grid;grid-template-columns:1.12fr .88fr;min-height:450px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:linear-gradient(125deg,#142c34,#1a2936 55%,#202c39);box-shadow:0 24px 70px #0002;transition:transform .35s ease,border-color .35s ease}
+.startup-feature:hover{transform:translateY(-5px);border-color:#d3b47888}
+.startup-art{position:relative;min-height:430px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#235047 0%,#173a3b 36%,#142a36 76%)}
+.startup-art:before,.startup-art:after{content:"";position:absolute;inset:10%;border:1px solid #d3b47827;border-radius:50%;transform:rotate(-25deg) scaleY(.5);animation:startup-orbit 22s linear infinite}
+.startup-art:after{inset:20% 5%;transform:rotate(35deg) scaleY(.42);animation-duration:30s;animation-direction:reverse}
+.startup-art svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#d3b47875;stroke-width:1.4;stroke-dasharray:6 9;animation:startup-flow 18s linear infinite}
+.startup-core{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:170px;height:110px;border:1px solid #e1c58b9c;border-radius:8px;display:grid;align-content:center;justify-items:center;gap:6px;background:#102b2bea;box-shadow:0 0 55px #d3b47822,0 16px 55px #0005;color:#f2dfb6}
+.startup-core span{font:800 18px Manrope,Arial,sans-serif;letter-spacing:.13em}.startup-core small{font-size:9px;letter-spacing:.22em;color:#d3b478}
+.startup-node{position:absolute;z-index:3;display:grid;gap:3px;padding:11px 15px;border:1px solid #d3b47860;border-radius:5px;background:#142b36eF;color:#f0e5cf;box-shadow:0 8px 28px #0003;animation:startup-float 5s ease-in-out infinite}
+.startup-node b{font-size:10px;letter-spacing:.12em}.startup-node i{font-size:9px;color:#c3b99f;font-style:normal}.node-a{left:8%;top:15%}.node-b{right:7%;top:16%;animation-delay:.7s}.node-c{left:8%;bottom:15%;animation-delay:1.4s}.node-d{right:7%;bottom:14%;animation-delay:2.1s}
+.startup-feature-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,65px);color:#f2eee5}
+.startup-meta{display:flex;justify-content:space-between;gap:18px;width:100%;font-size:9px;letter-spacing:.14em;color:#d3b478}
+.startup-feature-copy h3{margin:28px 0 14px;font:500 clamp(38px,5vw,62px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.startup-feature-copy>p{max-width:530px;color:#c3cbd0;font-size:14px;line-height:1.9}
+.startup-stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,34px);margin:18px 0 25px;padding-top:18px;border-top:1px solid #ffffff20;width:100%}
+.startup-stats span{display:grid;gap:3px}.startup-stats strong{font:600 25px Georgia,serif;color:#e3c88f}.startup-stats small{font-size:9px;color:#b9c2c7}
+.startup-cta{display:flex;align-items:center;gap:20px;padding:12px 17px;border:1px solid #d3b478;color:#e6d3ac;font-size:12px}.startup-cta b{font-size:18px}
+.startup-footnote{margin:14px 0 0;text-align:end;color:var(--muted);font-size:10px}
+@keyframes startup-orbit{to{rotate:360deg}}@keyframes startup-flow{to{stroke-dashoffset:-240}}@keyframes startup-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:850px){.startup-feature{grid-template-columns:1fr}.startup-art{min-height:360px}.startup-feature-copy{padding:30px}}
+@media(max-width:500px){.startup-art{min-height:300px}.startup-core{width:142px;height:92px}.startup-core span{font-size:14px}.startup-node{padding:8px 10px}.startup-node b{font-size:8px}.startup-node i{font-size:8px}.startup-meta{font-size:8px}.startup-feature-copy h3{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.startup-art:before,.startup-art:after,.startup-art svg,.startup-node{animation:none!important}.startup-feature{transition:none}}
